@@ -2,7 +2,7 @@
 
 > Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
 
-O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
+O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira. Também é especializado em cibersegurança: ensina fundamentos, AppSec, análise de vulnerabilidades e correção segura de código com foco educativo e defensivo.
 
 Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, o seu mentor está pronto para usar.
 
@@ -57,6 +57,17 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Revisa código-fonte para identificar, explicar, priorizar ou corrigir vulnerabilidades com foco educativo e defensivo | "Revise este trecho de código e me explique os riscos e como corrigir." |
+
+### 🔐 Cibersegurança
+
+A base [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md) aborda fundamentos de cibersegurança, vulnerabilidades web, SQL Injection, autenticação, autorização e boas práticas de segurança. A skill [`skills/vulnerability-analysis/SKILL.md`](skills/vulnerability-analysis/SKILL.md) orienta a revisão de código, a explicação e priorização de achados e a correção segura.
+
+O [`app.py`](app.py) é uma demonstração didática e local de login com SQLite e consultas parametrizadas. Para executá-la, rode `python app.py` na raiz do projeto; ela cria o arquivo local `demo_login.db` e usa uma conta fictícia. O exemplo armazena a senha em texto puro e não deve ser usado em produção.
+
+Para usar a skill, abra o projeto no harness conforme os três passos acima e converse naturalmente — por exemplo, peça a revisão de um trecho de código, a explicação do impacto ou uma sugestão de correção. O harness lê o `AGENTS.md`, que indica ao agente quando usar a skill; não é necessário executar um comando específico nem chamar a skill manualmente.
+
+Testes só devem ser feitos em ambientes próprios ou explicitamente autorizados, dentro do escopo permitido. Ter acesso ao código ou repositório não significa autorização para testar o sistema em execução. Antes de recomendar comandos que possam afetar servidores ou sistemas reais, o agente deve solicitar contexto, autorização, escopo e objetivo. As análises devem se limitar às evidências disponíveis: o agente não deve inventar resultados nem afirmar que executou testes que não realizou.
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
@@ -118,10 +129,12 @@ dio-agent/
 ├── README.md                Este guia
 ├── AGENTS.md                Definição do agente (lida pelo harness)
 ├── CLAUDE.md                Atalho para o Claude Code
+├── app.py                   Demonstração local de login com SQLite
 ├── agent/
 │   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
+│   └── knowledge/           Bases de conhecimento, inclusive security-basics.md
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
+│   └── vulnerability-analysis/SKILL.md
 └── docs/
     ├── glossary.md          Glossário de termos
     └── youcom-mcp.md        Como conectar a busca do You.com
